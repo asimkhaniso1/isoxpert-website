@@ -29,6 +29,8 @@ const DEFAULT_URLS = [
   "https://isoxpert.com/partners.html",
   "https://isoxpert.com/inspect360-hse-inspections.html",
   "https://isoxpert.com/compliance360-for-hse-consultants.html",
+  "https://isoxpert.com/audit360-certification-body-software.html",
+  "https://isoxpert.com/textile-apparel-compliance.html",
 ];
 
 const urlList = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_URLS;
