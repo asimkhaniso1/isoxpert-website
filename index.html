@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0A1830" />
+  <meta name="theme-color" content="#ffffff" />
 
-  <!-- Brand fonts: Sora (display), Inter (body), JetBrains Mono (labels) — loaded async, non-render-blocking -->
+  <!-- Brand fonts: Montserrat (display + labels), Inter (body), Michroma (wordmark lockups, subset) — loaded async, non-render-blocking -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" /></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Michroma&text=ISOXPERT&display=swap" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&text=ISOXPERT&display=swap" /></noscript>
+  <link rel="preload" as="image" href="/isoxpert-logo-color.webp" type="image/webp" />
 
   <!-- Primary SEO -->
   <title>ISOXPERT — AI-Powered Compliance, Inspection, QC &amp; Audit Platform</title>
@@ -96,35 +98,51 @@
   </script>
 
   <style>
+    /* ISOXPERT 2026 brand system — light canvas, navy + brand blue, one colour per product.
+       Colours sampled from the official brand sheet. */
     :root {
-      --navy: #0A1830;
-      --navy-2: #10254C;
-      --blue: #2563EB;
-      --blue-dark: #1D4ED8;
-      --sky: #38BDF8;
-      --green: #16A34A;
-      --orange: #EA580C;
-      --purple: #7C3AED;
-      --teal: #0D9488;
-      --ink: #0E1420;
-      --slate: #475569;
-      --muted: #64748B;
-      --line: #E3E9F2;
+      --navy: #001839;
+      --navy-deep: #000F27;
+      --navy-2: #062A63;
+      --ink: #00132F;
+      --blue: #003FB0;
+      --blue-dark: #00308A;
+      --blue-bright: #3D8BFF;
+      --blue-tint: #EEF4FF;
+      --blue-line: #C9D8F2;
+      --green: #007A22;
+      --orange: #F96706;
+      --orange-deep: #C24A00;
+      --purple: #42057E;
+      --teal: #0B7A70;
+      --slate: #3D4A63;
+      --muted: #637089;
+      --line: #E1E8F3;
       --bg: #ffffff;
-      --bg-soft: #F4F7FB;
-      --radius: 16px;
+      --bg-soft: #F5F8FD;
+      --radius: 18px;
       --radius-sm: 10px;
-      --shadow: 0 24px 48px -28px rgba(10, 24, 48, 0.28);
-      --shadow-soft: 0 10px 30px -18px rgba(10, 24, 48, 0.18);
+      --shadow: 0 28px 56px -30px rgba(0, 24, 57, 0.34);
+      --shadow-soft: 0 12px 30px -18px rgba(0, 24, 57, 0.22);
       --maxw: 1200px;
-      --font-head: "Sora", "Inter", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      --font-head: "Montserrat", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
       --font-body: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --font-mark: "Michroma", "Montserrat", "Segoe UI", system-ui, sans-serif;
+      --accent: var(--blue);
+      --accent-ink: var(--blue);
+      --accent-soft: rgba(0, 63, 176, .07);
       font-synthesis: none;
     }
 
+    /* One colour per product */
+    .c-blue   { --accent: var(--blue);   --accent-ink: var(--blue);        --accent-soft: rgba(0, 63, 176, .07); }
+    .c-green  { --accent: var(--green);  --accent-ink: var(--green);       --accent-soft: rgba(0, 122, 34, .08); }
+    .c-orange { --accent: var(--orange); --accent-ink: var(--orange-deep); --accent-soft: rgba(249, 103, 6, .09); }
+    .c-purple { --accent: var(--purple); --accent-ink: var(--purple);      --accent-soft: rgba(66, 5, 126, .07); }
+    .c-teal   { --accent: var(--teal);   --accent-ink: var(--teal);        --accent-soft: rgba(11, 122, 112, .08); }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
     body {
       font-family: var(--font-body);
       color: var(--ink);
@@ -136,7 +154,8 @@
     img, svg, video { display: block; max-width: 100%; }
     .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
     section { position: relative; }
-    h1, h2, h3, h4, h5 { font-family: var(--font-head); }
+    h1, h2, h3, h4, h5 { font-family: var(--font-head); text-wrap: balance; }
+    :focus-visible { outline: 3px solid rgba(0, 63, 176, .45); outline-offset: 3px; border-radius: 6px; }
 
     /* ---------- Scroll reveal ---------- */
     @media (prefers-reduced-motion: no-preference) {
@@ -145,324 +164,427 @@
       .rv-d1 { transition-delay: .08s; } .rv-d2 { transition-delay: .16s; } .rv-d3 { transition-delay: .24s; }
     }
 
-    /* ---------- Logo ---------- */
-    .logo { display: inline-flex; align-items: center; gap: 11px; }
-    .logo img { height: 34px; width: auto; display: block; }
-    .logo-white { filter: brightness(0) invert(1); }
+    /* ---------- Brand labels (the ruled, tracked captions from the brand sheet) ---------- */
+    .label {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--blue);
+    }
+    .label::before { content: ""; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+    .flank {
+      display: flex; align-items: center; gap: 24px;
+      font-family: var(--font-head); font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--blue); text-align: center;
+    }
+    .flank::before, .flank::after { content: ""; flex: 1; height: 1px; background: var(--blue-line); }
 
-    /* ---------- Header (dark glass) ---------- */
+    /* ---------- Logo ---------- */
+    .logo { display: inline-flex; align-items: center; }
+    .logo img { height: 36px; width: auto; display: block; }
+
+    /* ---------- Header (light) ---------- */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(10, 24, 48, .86);
+      background: rgba(255, 255, 255, .9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
     .nav-links { display: flex; align-items: center; gap: 30px; }
-    .nav-links a { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.78); padding: 4px 0; transition: color .2s; position: relative; }
-    .nav-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -2px; height: 2px; background: var(--sky); transition: right .25s; }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a { font-family: var(--font-head); font-size: 13.5px; font-weight: 600; color: var(--navy); padding: 4px 0; transition: color .2s; position: relative; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 2px; background: var(--blue); transition: right .25s; }
+    .nav-links a:hover { color: var(--blue); }
     .nav-links a:hover::after { right: 0; }
 
     .btn {
       display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 600; font-size: 14px; letter-spacing: .01em; padding: 13px 26px;
-      border-radius: 999px; transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; cursor: pointer; border: none;
+      font-family: var(--font-head); font-weight: 700; font-size: 14px; letter-spacing: .01em; padding: 14px 26px;
+      border-radius: 12px; transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; cursor: pointer; border: none;
     }
     .btn:active { transform: translateY(1px); }
-    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 10px 24px -12px rgba(37,99,235,.7); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 12px 24px -14px rgba(0, 63, 176, .8); }
     .btn-primary:hover { background: var(--blue-dark); }
-    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid rgba(14,20,32,.28); }
-    .btn-ghost:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
-    .nav .btn { padding: 10px 22px; }
-    .menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
-    .menu-btn span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px 0; border-radius: 2px; }
+    .btn-ghost { background: #fff; color: var(--navy); border: 1.5px solid var(--blue-line); }
+    .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-white { background: #fff; color: var(--navy); }
+    .btn-white:hover { background: #DCE7F9; }
+    .btn-outline-light { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+    .btn-outline-light:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+    .nav .btn { padding: 11px 22px; font-size: 13.5px; }
+    .menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 10px; }
+    .menu-btn span { display: block; width: 22px; height: 2px; background: var(--navy); margin: 5px 0; border-radius: 2px; }
 
-    /* ---------- Hero (dark, engineered) ---------- */
+    /* ---------- Hero ---------- */
     .hero {
       background:
-        radial-gradient(900px 480px at 82% -10%, rgba(56,189,248,.16), transparent 60%),
-        radial-gradient(700px 420px at -8% 110%, rgba(37,99,235,.22), transparent 60%),
-        linear-gradient(165deg, #0A1830 0%, #0D2046 62%, #0A1830 100%);
-      color: #fff;
+        radial-gradient(760px 460px at 88% -6%, rgba(0, 63, 176, .10), transparent 62%),
+        radial-gradient(560px 380px at -6% 104%, rgba(0, 63, 176, .06), transparent 60%),
+        #fff;
       overflow: hidden;
     }
     .hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 30%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 30%, transparent 78%);
+      background-image: radial-gradient(rgba(0, 63, 176, .18) 1px, transparent 1.4px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 58% 72% at 78% 44%, black 8%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 58% 72% at 78% 44%, black 8%, transparent 72%);
     }
-    .hero-inner { position: relative; padding: 92px 0 88px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
-      color: var(--sky); margin-bottom: 26px;
-      border: 1px solid rgba(56,189,248,.35); border-radius: 999px; padding: 7px 16px;
-      background: rgba(56,189,248,.08);
-    }
-    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 12px rgba(56,189,248,.9); }
-    .hero h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; }
-    .hero h1 .grad {
-      background: linear-gradient(92deg, #7FB4FF 0%, var(--sky) 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero p.lead { margin-top: 26px; font-size: 17.5px; color: rgba(219,229,246,.82); max-width: 540px; line-height: 1.7; }
-    .hero-cta { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 14px; }
-    .hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.35); }
-    .hero .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; color: #fff; }
-    .hero-stats { margin-top: 54px; display: flex; gap: 0; flex-wrap: wrap; }
-    .hero-stats .s { padding: 0 34px; border-left: 1px solid rgba(255,255,255,.14); }
+    .hero-inner { position: relative; padding-block: 76px 84px; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; align-items: center; }
+    .hero h1 { margin-top: 22px; font-size: clamp(36px, 4.7vw, 58px); line-height: 1.07; letter-spacing: -0.028em; font-weight: 800; color: var(--navy); }
+    .hero h1 .hl { color: var(--blue); }
+    .hero p.lead { margin-top: 24px; font-size: 17.5px; color: var(--slate); max-width: 560px; line-height: 1.7; }
+    .hero-cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-stats { margin-top: 48px; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+    .hero-stats .s { padding: 0 clamp(16px, 2.2vw, 30px); border-left: 1px solid var(--blue-line); }
     .hero-stats .s:first-child { padding-left: 0; border-left: none; }
-    .hero-stats .s b { display: block; font-family: var(--font-head); font-size: 30px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
-    .hero-stats .s span { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; color: rgba(255,255,255,.5); }
+    .hero-stats .s b { display: block; font-family: var(--font-head); font-size: 30px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.2; }
+    .hero-stats .s span { font-family: var(--font-head); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
 
-    /* Hero ecosystem panel */
-    .hero-card {
-      position: relative;
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: var(--radius); padding: 30px 28px; color: #fff;
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 40px 80px -40px rgba(0,0,0,.6);
+    /* Hero ecosystem hub — the brand sheet's app icons, wired to the ISOXPERT core */
+    .hub { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; margin-inline: auto; container-type: inline-size; }
+    .hub-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .hub-lines .ring { fill: none; stroke: var(--blue-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .hub-lines .ln { fill: none; stroke-width: 2; stroke-dasharray: 5 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    @media (prefers-reduced-motion: no-preference) { .hub-lines .ln { animation: flow 2.4s linear infinite; } }
+    @keyframes flow { to { stroke-dashoffset: -24; } }
+    .tile {
+      position: absolute; width: 31%; aspect-ratio: 1;
+      background: #fff; border: 1px solid var(--line); border-radius: 22%;
+      box-shadow: var(--shadow-soft);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8%;
+      color: var(--accent);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
     }
-    .hero-card::before {
-      content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(56,189,248,.7), transparent);
+    a.tile:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--accent); }
+    .tile svg { width: 46%; aspect-ratio: 1; height: auto; }
+    .tile .nm { font-family: var(--font-head); font-weight: 700; font-size: 10px; font-size: clamp(8px, 2.3cqw, 12px); letter-spacing: .07em; text-transform: uppercase; color: var(--accent-ink); }
+    .tile .dot { position: absolute; top: 11%; right: 11%; width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, .16); }
+    .tile .dot.soon { background: #B6C0D2; box-shadow: none; }
+    .tile.tl { left: 2%; top: 2%; } .tile.tr { right: 2%; top: 2%; }
+    .tile.bl { left: 2%; bottom: 2%; } .tile.br { right: 2%; bottom: 2%; }
+    .core {
+      position: absolute; left: 50%; top: 50%; width: 33%; aspect-ratio: 1; transform: translate(-50%, -50%);
+      background: linear-gradient(150deg, var(--navy-2), var(--navy) 62%);
+      border-radius: 22%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7%;
+      box-shadow: 0 30px 60px -24px rgba(0, 24, 57, .6), 0 0 0 10px rgba(0, 63, 176, .07);
     }
-    .hero-card h3 { font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.5); font-weight: 500; display: flex; align-items: center; justify-content: space-between; }
-    .hero-card h3 em { font-style: normal; color: var(--sky); }
-    .eco-visual { margin-top: 18px; width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,.12); display: block; }
-    .eco-strip { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .eco-strip a, .eco-strip > span { display: flex; align-items: center; gap: 8px; font-family: var(--font-head); font-size: 13px; font-weight: 600; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: 8px 14px; transition: background .2s, border-color .2s; }
-    .eco-strip a:hover { background: rgba(255,255,255,.13); border-color: rgba(56,189,248,.5); }
-    .eco-strip > span { color: rgba(255,255,255,.55); }
-    .eco-strip .d { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.3); flex: none; }
-    .eco-strip .d.live { background: #4ADE80; box-shadow: 0 0 8px rgba(74,222,128,.8); }
+    .core img { width: 50%; height: auto; }
+    .core .wm { font-family: var(--font-mark); font-size: 11px; font-size: clamp(8px, 2.5cqw, 13.5px); letter-spacing: .03em; color: #fff; line-height: 1; }
+    .core .wm b { font-weight: 400; color: var(--blue-bright); }
 
     /* ---------- Standards marquee strip ---------- */
-    .marquee { background: var(--navy); border-top: 1px solid rgba(255,255,255,.07); padding: 16px 0; overflow: hidden; }
-    .marquee-track { display: flex; gap: 44px; width: max-content; animation: marq 36s linear infinite; }
+    .marquee { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; overflow: hidden; }
+    .marquee-track { display: flex; gap: 44px; width: max-content; animation: marq 40s linear infinite; }
     .marquee:hover .marquee-track { animation-play-state: paused; }
-    .marquee-track span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.42); white-space: nowrap; display: inline-flex; align-items: center; gap: 44px; }
-    .marquee-track span::after { content: "·"; color: rgba(56,189,248,.6); }
+    .marquee-track span { font-family: var(--font-head); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 44px; }
+    .marquee-track span::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
     @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; padding: 0 28px; row-gap: 10px; } }
 
-    /* ---------- Section heading ---------- */
+    /* ---------- Sections ---------- */
     .sec { padding: 100px 0; }
-    .sec-head { text-align: left; max-width: 820px; margin: 0 0 56px; }
-    .sec-head .kicker, .a-kicker, .contact-band .kicker {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--blue);
+    .sec.soft { background: var(--bg-soft); }
+    .sec-head { text-align: center; margin: 0 0 56px; }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 42px); color: var(--navy); letter-spacing: -0.022em; margin: 28px auto 14px; line-height: 1.14; font-weight: 800; max-width: 780px; }
+    .sec-head p { color: var(--slate); font-size: 17px; max-width: 660px; margin: 0 auto; }
+
+    /* ---------- Ecosystem — four product columns, as on the brand sheet ---------- */
+    .eco-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .eco {
+      position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 40px 26px 34px; border-left: 1px solid var(--line); border-radius: 0;
+      transition: background .25s, box-shadow .25s, transform .25s, border-color .25s, border-radius .25s;
     }
-    .sec-head .kicker::before, .a-kicker::before, .contact-band .kicker::before { content: ""; width: 26px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--sky)); border-radius: 2px; }
-    .sec-head h2 { font-size: clamp(28px, 3.6vw, 42px); color: var(--ink); letter-spacing: -0.025em; margin: 16px 0 14px; line-height: 1.12; font-weight: 700; }
-    .sec-head p { color: var(--slate); font-size: 17px; max-width: 680px; }
-
-    /* ---------- Ecosystem bento ---------- */
-    .apps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
-    .app-card {
-      grid-column: span 2;
-      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 30px 28px; display: flex; flex-direction: column;
-      transition: border-color .25s, box-shadow .25s, transform .25s; position: relative; overflow: hidden;
+    .eco:first-child { border-left-color: transparent; }
+    .eco:hover { background: #fff; box-shadow: var(--shadow); transform: translateY(-6px); border-radius: var(--radius); border-left-color: transparent; z-index: 1; }
+    .eco:hover + .eco { border-left-color: transparent; }
+    .eco-ico { width: 92px; height: 92px; color: var(--accent); transition: transform .3s; }
+    .eco:hover .eco-ico { transform: scale(1.06); }
+    .lockup { display: flex; flex-direction: column; align-items: center; gap: 7px; margin-top: 24px; font-weight: 400; }
+    .lockup .wm { font-family: var(--font-mark); font-size: 21px; letter-spacing: .02em; color: var(--navy); line-height: 1.1; }
+    .lockup .wm b { font-weight: 400; color: var(--accent-ink); }
+    .lockup .pn { font-family: var(--font-head); font-weight: 700; font-size: 14.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-ink); line-height: 1.2; }
+    .eco-rule { position: relative; display: block; width: 76%; height: 2px; background: var(--accent); margin: 20px auto 18px; border-radius: 2px; opacity: .9; }
+    .eco-rule::before, .eco-rule::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
+    .eco-rule::before { left: 0; } .eco-rule::after { left: 50%; }
+    .eco-role { font-family: var(--font-head); font-weight: 600; font-size: 15px; line-height: 1.45; color: var(--navy); max-width: 230px; }
+    .eco-desc { margin-top: 10px; font-size: 14px; color: var(--slate); flex: 1; }
+    .eco-pill {
+      margin-top: 22px; display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 12.5px; letter-spacing: .01em;
+      padding: 10px 16px; border-radius: 10px; transition: filter .2s; max-width: 100%;
     }
-    .app-card.wide { grid-column: span 3; }
-    .app-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent, var(--navy)); opacity: 0; transition: opacity .25s; }
-    .app-card:hover { border-color: transparent; box-shadow: var(--shadow); transform: translateY(-5px); }
-    .app-card:hover::before { opacity: 1; }
-    .app-ico { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 20px; background: var(--accent-soft, var(--bg-soft)); color: var(--accent, var(--navy)); }
-    .app-card h3 { font-size: 19px; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.01em; font-weight: 700; }
-    .app-card h3 small { font-size: inherit; font-weight: 700; color: var(--accent); }
-    .app-card .role { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 12px; }
-    .app-card p { font-size: 14px; color: var(--slate); flex: 1; }
-    .app-foot { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; }
-    .app-foot .link { font-size: 13px; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
-    .app-foot .domain { font-family: var(--font-mono); font-size: 11px; color: var(--muted); font-weight: 500; }
-    .tag-live { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .08em; padding: 4px 11px; border-radius: 999px; background: rgba(22,163,74,.1); color: var(--green); text-transform: uppercase; }
-    .tag-soon { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .08em; padding: 4px 11px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); text-transform: uppercase; }
+    .eco:hover .eco-pill, .d360:hover .eco-pill { filter: brightness(1.12); }
+    .c-orange .eco-pill { background: var(--orange-deep); }
+    .eco-pill.soon { background: transparent; color: var(--accent-ink); border: 1.5px dashed var(--accent); padding: 8.5px 14.5px; }
+    .eco-status { margin-top: 14px; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-head); font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #15803D; }
+    .eco-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, .16); }
+    .eco-status.soon { color: var(--muted); }
+    .eco-status.soon::before { background: #B6C0D2; box-shadow: none; }
 
-    .c-blue { --accent: var(--blue); --accent-soft: rgba(37,99,235,.09); }
-    .c-green { --accent: var(--green); --accent-soft: rgba(22,163,74,.09); }
-    .c-orange { --accent: var(--orange); --accent-soft: rgba(234,88,12,.09); }
-    .c-purple { --accent: var(--purple); --accent-soft: rgba(124,58,237,.09); }
-    .c-teal { --accent: var(--teal); --accent-soft: rgba(13,148,136,.09); }
+    /* Design360 — fifth platform, shown as a band */
+    .d360 {
+      margin-top: 44px; display: grid; grid-template-columns: auto 1fr auto; gap: 30px; align-items: center;
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 34px; background: #fff;
+      position: relative; overflow: hidden;
+      transition: box-shadow .25s, transform .25s, border-color .25s;
+    }
+    .d360::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent); }
+    .d360:hover { box-shadow: var(--shadow); transform: translateY(-4px); border-color: transparent; }
+    .d360-ico { width: 72px; height: 72px; border-radius: 20px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+    .d360 .lockup { flex-direction: row; align-items: baseline; gap: 12px; margin-top: 0; flex-wrap: wrap; }
+    .d360 .role { font-family: var(--font-head); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+    .d360 p { margin-top: 10px; font-size: 14.5px; color: var(--slate); max-width: 640px; }
+    .d360-cta { display: flex; flex-direction: column; align-items: flex-end; }
+    .d360-cta .eco-pill { margin-top: 0; }
 
-    /* ---------- Features ---------- */
-    .features-sec { background: var(--bg-soft); }
-    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    .feature { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; transition: box-shadow .25s, transform .25s; }
-    .feature:hover { box-shadow: var(--shadow-soft); transform: translateY(-4px); }
-    .feature .fnum { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--sky); letter-spacing: .1em; display: block; margin-bottom: 16px; }
-    .feature .fi { width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(140deg, rgba(37,99,235,.1), rgba(56,189,248,.12)); color: var(--blue); display: grid; place-items: center; margin-bottom: 18px; }
-    .feature h4 { font-size: 16px; color: var(--ink); margin-bottom: 6px; font-weight: 700; }
-    .feature p { font-size: 14px; color: var(--slate); }
-    .feature-banner { margin-top: 22px; position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-soft); }
-    .feature-banner img { width: 100%; height: auto; display: block; }
-    .fb-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 30px 26px; background: linear-gradient(180deg, transparent, rgba(8,13,22,.88)); color: #fff; display: flex; flex-direction: column; gap: 2px; }
+    /* ---------- Why ISOXPERT — pillars ---------- */
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+    .pillar { display: flex; gap: 18px; align-items: flex-start; padding: 32px 26px; border-left: 1px solid var(--line); }
+    .pillar:first-child { border-left: none; }
+    .pillar svg { flex: none; width: 46px; height: 46px; color: var(--blue); }
+    .pillar h4 { font-size: 14.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--navy); line-height: 1.3; margin-bottom: 8px; }
+    .pillar p { font-size: 14px; color: var(--slate); line-height: 1.6; }
+
+    .ai-split { margin-top: 24px; display: grid; grid-template-columns: .82fr 1.18fr; gap: 24px; align-items: stretch; }
+    .ai-card {
+      position: relative; overflow: hidden; border-radius: var(--radius); padding: 40px 36px; color: #fff;
+      background: radial-gradient(420px 260px at 100% 0%, rgba(61, 139, 255, .32), transparent 62%), linear-gradient(150deg, var(--navy-2), var(--navy) 62%);
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    }
+    .ai-card::after { content: ""; position: absolute; right: -46px; bottom: -46px; width: 230px; height: 230px; background: url("/isoxpert-mark-light.webp") center / contain no-repeat; opacity: .09; pointer-events: none; }
+    .ai-card .label { color: var(--blue-bright); }
+    .ai-card h3 { position: relative; font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.18; margin: 16px 0 12px; }
+    .ai-card p { position: relative; color: #B9C9E6; font-size: 15.5px; margin-bottom: 26px; }
+    .ai-card .btn { position: relative; }
+    .feature-banner { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-soft); min-height: 300px; }
+    .feature-banner img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+    .fb-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 30px 26px; background: linear-gradient(180deg, transparent, rgba(0, 15, 39, .9)); color: #fff; display: flex; flex-direction: column; gap: 2px; }
     .fb-cap b { font-family: var(--font-head); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
-    .fb-cap span { font-size: 13.5px; color: rgba(255,255,255,.75); }
+    .fb-cap span { font-size: 13.5px; color: rgba(255,255,255,.78); }
 
     /* ---------- About / heritage ---------- */
     .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
-    .about-grid h2 { font-size: clamp(26px, 3.2vw, 38px); color: var(--ink); letter-spacing: -0.025em; margin: 16px 0 18px; line-height: 1.14; font-weight: 700; }
+    .about-grid h2 { font-size: clamp(26px, 3.2vw, 38px); color: var(--navy); letter-spacing: -0.022em; margin: 18px 0 18px; line-height: 1.16; font-weight: 800; }
     .about-grid p { color: var(--slate); font-size: 16px; margin-bottom: 16px; }
     .about-grid p b { color: var(--ink); font-weight: 600; }
-    .heritage { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .h-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; background: #fff; transition: box-shadow .25s, transform .25s; position: relative; overflow: hidden; }
-    .h-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--blue), var(--sky)); opacity: 0; transition: opacity .25s; }
+    .heritage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .h-card { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 22px 22px 22px 24px; background: #fff; transition: box-shadow .25s, transform .25s; position: relative; overflow: hidden; }
+    .h-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--blue); }
     .h-card:hover { box-shadow: var(--shadow-soft); transform: translateY(-4px); }
-    .h-card:hover::before { opacity: 1; }
-    .h-card b { display: block; font-family: var(--font-head); font-size: 20px; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.01em; font-weight: 700; }
+    .h-card b { display: block; font-family: var(--font-head); font-size: 19px; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; font-weight: 800; }
     .h-card span { font-size: 13px; color: var(--muted); }
-    .about-photo { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-soft); margin-bottom: 18px; }
-    .disclosure { border-left: 3px solid var(--blue); background: var(--bg-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 18px 20px; margin-top: 22px; font-size: 15px; }
-    @media (max-width: 980px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } }
-    @media (max-width: 460px) { .heritage { grid-template-columns: 1fr; } }
+    .about-photo { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-soft); margin-bottom: 16px; }
+    .disclosure { border-left: 4px solid var(--blue); background: var(--blue-tint); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 18px 20px; margin-top: 22px; font-size: 15px; }
+    .sus .label { color: var(--green); }
+    .sus .btn-primary { background: var(--green); box-shadow: 0 12px 24px -14px rgba(0, 122, 34, .8); }
+    .sus .btn-primary:hover { background: #00601B; }
 
     /* ---------- Standards ---------- */
-    .standards { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-start; }
+    .standards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .chip {
-      display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
-      border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px 24px; min-width: 152px; background: #fff;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px; position: relative; overflow: hidden;
+      border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 20px 22px 20px 26px; background: #fff;
       transition: border-color .2s, box-shadow .2s, transform .2s;
     }
-    .chip:hover { border-color: var(--blue); box-shadow: var(--shadow-soft); transform: translateY(-3px); }
-    .chip b { font-family: var(--font-head); font-size: 17px; color: var(--ink); letter-spacing: -0.01em; font-weight: 700; }
-    .chip span { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+    .chip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--blue-line); transition: background .2s; }
+    a.chip:hover { border-color: var(--blue); box-shadow: var(--shadow-soft); transform: translateY(-3px); }
+    a.chip:hover::before { background: var(--blue); }
+    .chip b { font-family: var(--font-head); font-size: 18px; color: var(--navy); letter-spacing: -0.01em; font-weight: 800; }
+    .chip span { font-family: var(--font-head); font-size: 10.5px; color: var(--blue); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
 
-    /* ---------- CTA band ---------- */
+    /* ---------- FAQ ---------- */
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+    .faq-grid h2 { font-size: clamp(28px, 3.4vw, 40px); color: var(--navy); letter-spacing: -0.022em; margin: 18px 0 14px; line-height: 1.14; font-weight: 800; }
+    .faq-grid .intro { color: var(--slate); font-size: 17px; }
+    .faq-home details { border-bottom: 1px solid var(--line); }
+    .faq-home details:first-of-type { border-top: 1px solid var(--line); }
+    .faq-home summary { cursor: pointer; list-style: none; font-family: var(--font-head); font-weight: 700; color: var(--navy); font-size: 16.5px; padding: 22px 0; display: flex; justify-content: space-between; gap: 20px; align-items: center; transition: color .2s; }
+    .faq-home summary:hover { color: var(--blue); }
+    .faq-home summary::-webkit-details-marker { display: none; }
+    .faq-home summary::after { content: "+"; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-tint); color: var(--blue); font-family: var(--font-body); font-size: 20px; font-weight: 400; line-height: 1; transition: transform .2s, background .2s, color .2s; }
+    .faq-home details[open] summary::after { transform: rotate(45deg); background: var(--blue); color: #fff; }
+    .faq-home details p { color: var(--slate); font-size: 15.5px; padding: 0 0 24px; max-width: 700px; }
+    .faq-home details p a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ---------- CTA bands ---------- */
     .cta-band {
-      background:
-        radial-gradient(600px 300px at 90% -20%, rgba(56,189,248,.25), transparent 60%),
-        linear-gradient(140deg, var(--navy) 0%, var(--navy-2) 70%, #163B7A 100%),
-        var(--navy);
-      color: #fff; border-radius: 24px; padding: 64px 56px; text-align: left; position: relative; overflow: hidden;
+      background: radial-gradient(620px 320px at 92% -18%, rgba(61, 139, 255, .34), transparent 62%), linear-gradient(140deg, var(--navy) 0%, var(--navy-2) 78%);
+      color: #fff; border-radius: 26px; padding: 64px 56px; text-align: left; position: relative; overflow: hidden;
     }
-    .cta-band::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-      background-size: 38px 38px;
-      mask-image: radial-gradient(ellipse 80% 90% at 80% 10%, black 20%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 90% at 80% 10%, black 20%, transparent 75%);
-    }
-    .cta-band.cta-viz::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: url("https://d8j0ntlcm91z4.cloudfront.net/user_3GdSRDJAZtHHIPui1cF4jrrv45o/hf_20260825_122805_147e50e1-db51-470b-a02f-b924a4fe6978_min.webp") right center / cover no-repeat;
-      opacity: .32;
-    }
-    .cta-band h2 { position: relative; z-index: 1; font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.025em; max-width: 640px; line-height: 1.14; font-weight: 700; }
-    .cta-band p { position: relative; z-index: 1; color: #AFC0DE; margin: 16px 0 30px; max-width: 580px; font-size: 17px; }
+    .cta-band::after { content: ""; position: absolute; right: 30px; top: 50%; width: 300px; height: 300px; transform: translateY(-50%); background: url("/isoxpert-mark-light.webp") center / contain no-repeat; opacity: .12; pointer-events: none; }
+    .cta-band.brand { background: radial-gradient(620px 320px at 92% -18%, rgba(255, 255, 255, .22), transparent 62%), linear-gradient(140deg, var(--blue-dark) 0%, var(--blue) 60%, #0B55D9 100%); }
+    .cta-band h2 { position: relative; z-index: 1; font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.022em; max-width: 640px; line-height: 1.16; font-weight: 800; }
+    .cta-band p { position: relative; z-index: 1; color: #C3D3EE; margin: 16px 0 30px; max-width: 600px; font-size: 17px; }
     .cta-band .hero-cta, .cta-band .cta-actions { position: relative; z-index: 1; display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start; margin-top: 0; }
-    .btn-white { background: #fff; color: var(--navy); }
-    .btn-white:hover { background: #DCE7F7; }
-    .btn-outline-light { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
-    .btn-outline-light:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+    /* ---------- Newsletter ---------- */
+    .news-band { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 26px; padding: 44px; }
+    .news-band h3 { font-family: var(--font-head); font-size: 23px; color: var(--navy); letter-spacing: -0.015em; margin-bottom: 8px; font-weight: 800; }
+    .news-band p { color: var(--slate); font-size: 15px; }
+    .news-band form { display: flex; flex-direction: column; gap: 10px; }
+    .news-band .nrow { display: flex; gap: 10px; }
+    .news-band input { flex: 1; min-width: 0; padding: 13px 16px; border: 1px solid var(--blue-line); border-radius: var(--radius-sm); font: inherit; font-size: 14px; outline: none; transition: border-color .2s, box-shadow .2s; background: #fff; }
+    .news-band input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 63, 176, .14); }
+    .news-band .hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+    .news-band .note { font-size: 12px; color: var(--muted); }
+    .news-band .status { font-size: 13.5px; font-weight: 600; }
+    .news-band .status.ok { color: #15803D; }
+    .news-band .status.err { color: #dc2626; }
 
     /* ---------- Contact ---------- */
-    .contact-band { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 24px; padding: 48px; }
-    .contact-band h2 { font-size: clamp(26px, 3.2vw, 36px); color: var(--ink); letter-spacing: -0.025em; margin: 14px 0 10px; line-height: 1.14; font-weight: 700; }
+    .contact-band { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 26px; padding: 48px; }
+    .contact-band h2 { font-size: clamp(26px, 3.2vw, 36px); color: var(--navy); letter-spacing: -0.022em; margin: 16px 0 10px; line-height: 1.16; font-weight: 800; }
     .contact-band p { color: var(--slate); font-size: 16px; margin-bottom: 18px; }
-    .contact-email { font-family: var(--font-head); font-weight: 600; font-size: clamp(17px, 2vw, 21px); color: var(--blue); text-decoration: none; word-break: break-all; }
+    .contact-email { font-family: var(--font-head); font-weight: 700; font-size: clamp(17px, 2vw, 21px); color: var(--blue); text-decoration: none; word-break: break-all; }
     .contact-email:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .contact-apps { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact-apps span { width: 54px; height: 54px; border-radius: 15px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-soft); display: grid; place-items: center; color: var(--accent); }
+    .contact-apps svg { width: 30px; height: 30px; }
 
     .demo-form { display: flex; flex-direction: column; gap: 13px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-soft); }
     .demo-form .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
     .demo-form .field { display: flex; flex-direction: column; gap: 5px; }
     .demo-form label { font-size: 12px; font-weight: 600; color: var(--ink); }
-    .demo-form input, .demo-form select, .demo-form textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit; font-size: 14px; background: #fff; color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; }
-    .demo-form input:focus, .demo-form select:focus, .demo-form textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .demo-form input, .demo-form select, .demo-form textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--blue-line); border-radius: var(--radius-sm); font: inherit; font-size: 14px; background: #fff; color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; }
+    .demo-form input:focus, .demo-form select:focus, .demo-form textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 63, 176, .14); }
     .demo-form textarea { resize: vertical; }
     .demo-form .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .demo-form .chk { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; transition: border-color .2s, background .2s; }
+    .demo-form .chk { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; border: 1px solid var(--blue-line); border-radius: var(--radius-sm); padding: 10px 12px; transition: border-color .2s, background .2s; }
     .demo-form .chk input { width: auto; margin: 0; accent-color: var(--blue); }
-    .demo-form .chk:has(input:checked) { border-color: var(--blue); background: rgba(37,99,235,.06); }
+    .demo-form .chk:has(input:checked) { border-color: var(--blue); background: var(--blue-tint); }
     .demo-form .hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
     .demo-form button { margin-top: 4px; justify-content: center; }
     .demo-form button:disabled { opacity: .6; cursor: default; }
     .form-status { font-size: 13.5px; font-weight: 600; margin: 0; }
-    .form-status.ok { color: var(--green); }
+    .form-status.ok { color: #15803D; }
     .form-status.err { color: #dc2626; }
-    @media (max-width: 860px) { .contact-band { grid-template-columns: 1fr; padding: 32px 24px; } }
-    @media (max-width: 520px) { .demo-form .frow, .demo-form .checks { grid-template-columns: 1fr; } }
 
     /* ---------- Footer ---------- */
-    footer { background: #080D16; color: #A7ADB8; padding: 64px 0 28px; }
-    .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 44px; }
-    footer p.about { color: #8B919D; font-size: 14px; margin-top: 16px; max-width: 320px; }
-    footer h5 { color: #fff; font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 16px; font-weight: 600; }
+    footer { background: var(--navy-deep); color: #A9B6CE; padding: 0 0 28px; }
+    .closing { padding: 44px 0 46px; }
+    .closing .flank { color: #fff; font-size: 13px; letter-spacing: .3em; }
+    .closing .flank::before, .closing .flank::after { background: rgba(61, 139, 255, .45); }
+    .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.1fr; gap: 44px; }
+    footer .logo img { height: 38px; }
+    footer p.about { color: #8E9BB5; font-size: 14px; margin-top: 16px; max-width: 330px; }
+    footer h5 { color: #fff; font-family: var(--font-head); font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 16px; font-weight: 700; }
     footer ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    footer ul a { font-size: 14px; color: #8B919D; transition: color .2s; }
+    footer ul a { font-size: 14px; color: #8E9BB5; transition: color .2s; }
     footer ul a:hover { color: #fff; }
-    .foot-bottom { border-top: 1px solid rgba(255,255,255,.08); margin-top: 48px; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #6B7280; }
-
-    /* ---------- FAQ (home) ---------- */
-    .faq-home { max-width: 860px; margin: 0; }
-    .faq-home details { border: none; border-bottom: 1px solid var(--line); padding: 0; background: transparent; }
-    .faq-home details:first-of-type { border-top: 1px solid var(--line); }
-    .faq-home summary { cursor: pointer; list-style: none; font-family: var(--font-head); font-weight: 600; color: var(--ink); font-size: 17px; padding: 22px 0; display: flex; justify-content: space-between; gap: 20px; align-items: center; letter-spacing: -0.01em; transition: color .2s; }
-    .faq-home summary:hover { color: var(--blue); }
-    .faq-home summary::-webkit-details-marker { display: none; }
-    .faq-home summary::after { content: "+"; color: var(--muted); font-size: 24px; font-weight: 300; line-height: 1; flex: none; transition: transform .2s, color .2s; }
-    .faq-home details[open] summary::after { content: "+"; transform: rotate(45deg); color: var(--blue); }
-    .faq-home details p { color: var(--slate); font-size: 15.5px; padding: 0 0 24px; max-width: 740px; }
-
-    /* ---------- Newsletter (home) ---------- */
-    .news-band { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 24px; padding: 44px; }
-    .news-band h3 { font-family: var(--font-head); font-size: 22px; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 8px; font-weight: 700; }
-    .news-band p { color: var(--slate); font-size: 15px; }
-    .news-band form { display: flex; flex-direction: column; gap: 10px; }
-    .news-band .nrow { display: flex; gap: 10px; }
-    .news-band input { flex: 1; padding: 13px 16px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: 14px; outline: none; transition: border-color .2s, box-shadow .2s; background: #fff; }
-    .news-band input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
-    .news-band .hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
-    .news-band .note { font-size: 12px; color: var(--muted); }
-    .news-band .status { font-size: 13.5px; font-weight: 600; }
-    .news-band .status.ok { color: var(--green); }
-    .news-band .status.err { color: #dc2626; }
-    @media (max-width: 700px) { .news-band { grid-template-columns: 1fr; padding: 28px 22px; } .news-band .nrow { flex-direction: column; } }
+    footer ul.domains li { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+    footer ul.domains svg { flex: none; width: 15px; height: 15px; color: var(--blue-bright); }
+    .foot-bottom { border-top: 1px solid rgba(255,255,255,.09); margin-top: 48px; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #7482A0; }
 
     /* ---------- Responsive ---------- */
-    @media (max-width: 980px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 44px; padding: 56px 0 64px; }
-      .apps { grid-template-columns: repeat(2, 1fr); }
-      .app-card, .app-card.wide { grid-column: span 1; }
-      .features { grid-template-columns: repeat(2, 1fr); }
-      .foot-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1040px) {
+      .eco-grid { grid-template-columns: repeat(2, 1fr); }
+      .eco { border-left: none; border-top: 1px solid var(--line); }
+      .eco:nth-child(-n+2) { border-top-color: transparent; }
+      .eco:nth-child(even) { border-left: 1px solid var(--line); }
+      .pillars { grid-template-columns: repeat(2, 1fr); }
+      .pillar:nth-child(3) { border-left: none; }
+      .pillar:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .standards { grid-template-columns: repeat(3, 1fr); }
     }
-    @media (max-width: 720px) {
+    @media (max-width: 980px) {
+      .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 52px; padding-block: 52px 64px; }
+      .hub { max-width: 440px; }
+      .ai-split, .about-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .ai-split { gap: 20px; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .d360 { grid-template-columns: auto 1fr; }
+      .d360-cta { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; }
+      .d360-cta .eco-status { margin-top: 0; }
+    }
+    @media (max-width: 900px) {
       .nav-links { display: none; }
-      .nav-links.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--navy); border-bottom: 1px solid rgba(255,255,255,.1); padding: 8px 28px 16px; gap: 0; box-shadow: 0 20px 30px -20px rgba(0,0,0,.5); }
-      .nav-links.open a { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 15px; }
+      .nav-links.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: #fff; border-bottom: 1px solid var(--line); padding: 6px 28px 16px; gap: 0; box-shadow: 0 24px 30px -22px rgba(0, 24, 57, .35); }
+      .nav-links.open a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+      .nav-links.open a::after { content: none; }
       .menu-btn { display: block; }
-      .nav .btn.nav-cta { display: none; }
-      .hero-stats .s { padding: 0 20px; }
+      .nav .btn.nav-cta { margin-left: auto; margin-right: 6px; }
+      .contact-band { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; }
+    }
+    @media (max-width: 700px) {
+      .news-band { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; }
+      .news-band .nrow { flex-direction: column; }
+      .standards { grid-template-columns: repeat(2, 1fr); }
+      .flank { gap: 14px; font-size: 11.5px; letter-spacing: .16em; }
+      .closing .flank { font-size: 11px; letter-spacing: .18em; }
     }
     @media (max-width: 560px) {
-      .apps, .features { grid-template-columns: 1fr; }
-      .foot-grid { grid-template-columns: 1fr; }
-      .cta-band { padding: 40px 26px; }
+      .wrap { padding: 0 20px; }
       .sec { padding: 64px 0; }
-      .hero-stats { gap: 18px 0; }
-      .hero-stats .s { padding: 0 16px; }
-      .hero-stats .s:first-child { padding-left: 0; }
+      .sec-head { margin-bottom: 40px; }
+      .eco-grid, .pillars { grid-template-columns: 1fr; }
+      .eco, .eco:nth-child(even) { border-left: none; border-top: 1px solid var(--line); padding: 34px 12px 30px; }
+      .eco:first-child { border-top-color: transparent; }
+      .eco:nth-child(2) { border-top-color: var(--line); }
+      .pillar, .pillar:nth-child(3) { border-left: none; border-top: 1px solid var(--line); padding: 24px 22px; }
+      .pillar:first-child { border-top: none; }
+      .d360 { grid-template-columns: 1fr; padding: 26px 22px 26px 26px; gap: 18px; }
+      .d360-cta { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .foot-grid { grid-template-columns: 1fr; gap: 32px; }
+      .cta-band { padding: 40px 26px; }
+      .cta-band::after { width: 200px; height: 200px; right: -30px; opacity: .08; }
+      .ai-card { padding: 32px 26px; }
+      .hero-stats .s { padding: 0 14px; }
+      .hero-stats .s b { font-size: 25px; }
+      .hero-stats .s span { font-size: 10px; letter-spacing: .1em; }
+      .nav .btn.nav-cta { display: none; }
+      .demo-form .frow, .demo-form .checks { grid-template-columns: 1fr; }
+      .demo-form { padding: 22px 18px; }
+      .heritage { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Brand icon set (one per product, drawn from the brand sheet) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-compliance" viewBox="0 0 64 64">
+      <path d="M32 5.5 53.5 13v17.2C53.5 43.6 44.6 54 32 58.6 19.4 54 10.5 43.6 10.5 30.2V13z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="32" cy="31" r="12.5" fill="currentColor"/>
+      <path d="m26 31.4 4.2 4.2 8-8.4" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-inspection" viewBox="0 0 64 64">
+      <circle cx="27" cy="27" r="20.5" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path d="M42.5 42.5 56 56" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M15 37.5v-20h4.6v9.2l6.8-4.7v4.7l6.8-4.7v4.7H39v10.8z" fill="currentColor"/>
+      <path d="M19 30.4h3.4v3.4H19zm6.3 0h3.4v3.4h-3.4zm6.3 0H35v3.4h-3.4z" fill="#fff"/>
+    </symbol>
+    <symbol id="i-qc" viewBox="0 0 64 64">
+      <path d="M32 6 54 18.5v27L32 58 10 45.5v-27z" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="round"/>
+      <path d="M10 18.5 32 31l22-12.5M32 31v27" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="m37.5 42.5 4.6 4.8 9-11.5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-audit" viewBox="0 0 64 64">
+      <path d="M13.7 49.5A26 26 0 1 1 50.3 49.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="40" cy="19.5" r="5.6" fill="currentColor"/>
+      <path d="M30.5 46v-9a9.5 9.5 0 0 1 19 0v9z" fill="currentColor"/>
+      <circle cx="22.5" cy="24" r="5.2" fill="currentColor"/>
+      <path d="M13 50v-9.5a9.5 9.5 0 0 1 19 0V50z" fill="currentColor"/>
+      <rect x="24.5" y="35.5" width="24" height="27" rx="4" fill="#fff"/>
+      <rect x="27.5" y="38.5" width="18" height="21.5" rx="2.5" fill="#fff" stroke="currentColor" stroke-width="3"/>
+      <rect x="32.5" y="35.8" width="8" height="5" rx="1.5" fill="currentColor"/>
+      <path d="m31 46.8 1.6 1.6 2.7-3.1M38.2 46.8h4.3M31 53.3l1.6 1.6 2.7-3.1M38.2 53.3h4.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-design" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 18 6-12"/><path d="M5 8h4"/><path d="M15 16h4"/></g>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></g>
+    </symbol>
+  </svg>
+
   <!-- ===== Header ===== -->
   <header>
     <div class="wrap nav">
       <a href="#top" class="logo" aria-label="ISOXPERT home">
-        <img src="/isoxpert-logo.png" alt="ISOXPERT" width="150" height="40" class="logo-white" />
+        <img src="/isoxpert-logo-color.webp" alt="ISOXPERT" width="127" height="36" />
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#ecosystem">Ecosystem</a>
@@ -472,7 +594,7 @@
         <a href="/partners.html">Partners</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="#ecosystem" class="btn btn-primary nav-cta">Explore Platform</a>
+      <a href="#contact" class="btn btn-primary nav-cta">Book a demo</a>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -483,28 +605,44 @@
   <section class="hero" id="top">
     <div class="wrap hero-inner">
       <div>
-        <span class="eyebrow">Clarity in a Complex World</span>
-        <h1>Digital excellence for <span class="grad">compliance, quality &amp; certification.</span></h1>
+        <span class="label">Clarity in a Complex World</span>
+        <h1>Digital excellence for <span class="hl">compliance, quality &amp; certification.</span></h1>
         <p class="lead">ISOXPERT is a unified, AI-powered ecosystem that takes you from clause to record — connecting governance, inspection, quality control and certification audits in one intelligent platform.</p>
         <div class="hero-cta">
-          <a href="https://compliance360.isoxpert.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Launch Compliance →</a>
-          <a href="#ecosystem" class="btn btn-ghost">See all 4 apps</a>
+          <a href="https://compliance360.isoxpert.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Launch Compliance360 →</a>
+          <a href="#ecosystem" class="btn btn-ghost">Explore the ecosystem</a>
         </div>
         <div class="hero-stats">
           <div class="s"><b>4</b><span>Integrated Apps</span></div>
-          <div class="s"><b>3</b><span>Live Now</span></div>
           <div class="s"><b>15+</b><span>ISO Standards</span></div>
+          <div class="s"><b>1997</b><span>Established</span></div>
         </div>
       </div>
 
-      <div class="hero-card" aria-hidden="false">
-        <h3>One ecosystem <em>// four connected apps</em></h3>
-        <img class="eco-visual" src="https://d8j0ntlcm91z4.cloudfront.net/user_3GdSRDJAZtHHIPui1cF4jrrv45o/hf_20260825_133403_8059d513-e73c-4c8d-a11c-d760c91820ea_min.webp" alt="Four connected glass modules exchanging data around a glowing core — the ISOXPERT ecosystem" width="2432" height="1792" fetchpriority="high" />
-        <div class="eco-strip">
-          <a href="https://compliance360.isoxpert.com" target="_blank" rel="noopener noreferrer"><i class="d live"></i>Compliance360</a>
-          <a href="https://inspect360suite.com" target="_blank" rel="noopener noreferrer"><i class="d live"></i>Inspection360</a>
-          <span><i class="d"></i>QC360 · soon</span>
-          <a href="https://audit360.isoxpert.com" target="_blank" rel="noopener noreferrer"><i class="d live"></i>Audit360</a>
+      <div class="hub" role="group" aria-label="The ISOXPERT ecosystem: four connected apps">
+        <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <circle class="ring" cx="50" cy="50" r="30"/>
+          <circle class="ring" cx="50" cy="50" r="45" stroke-dasharray="2 6"/>
+          <path class="ln" d="M50 50 17.5 17.5" stroke="#003FB0"/>
+          <path class="ln" d="M50 50 82.5 17.5" stroke="#007A22"/>
+          <path class="ln" d="M50 50 17.5 82.5" stroke="#F96706"/>
+          <path class="ln" d="M50 50 82.5 82.5" stroke="#42057E"/>
+        </svg>
+        <a class="tile tl c-blue" href="https://compliance360.isoxpert.com" target="_blank" rel="noopener noreferrer" aria-label="Compliance360 — live, opens in a new tab">
+          <i class="dot"></i><svg aria-hidden="true"><use href="#i-compliance"/></svg><span class="nm">Compliance360</span>
+        </a>
+        <a class="tile tr c-green" href="https://inspect360suite.com" target="_blank" rel="noopener noreferrer" aria-label="Inspection360 — live, opens in a new tab">
+          <i class="dot"></i><svg aria-hidden="true"><use href="#i-inspection"/></svg><span class="nm">Inspection360</span>
+        </a>
+        <a class="tile bl c-orange" href="https://qc360.isoxpert.com" target="_blank" rel="noopener noreferrer" aria-label="QC360 — live, opens in a new tab">
+          <i class="dot"></i><svg aria-hidden="true"><use href="#i-qc"/></svg><span class="nm">QC360</span>
+        </a>
+        <a class="tile br c-purple" href="https://audit360.isoxpert.com" target="_blank" rel="noopener noreferrer" aria-label="Audit360 — live, opens in a new tab">
+          <i class="dot"></i><svg aria-hidden="true"><use href="#i-audit"/></svg><span class="nm">Audit360</span>
+        </a>
+        <div class="core">
+          <img src="/isoxpert-mark-light.webp" alt="" width="96" height="96" fetchpriority="high" />
+          <span class="wm" aria-hidden="true">ISO<b>XPERT</b></span>
         </div>
       </div>
     </div>
@@ -522,133 +660,124 @@
   <section class="sec" id="ecosystem">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="kicker">Our Ecosystem</div>
-        <h2>Five connected platforms. One source of truth.</h2>
+        <div class="flank">Our Ecosystem</div>
+        <h2>Connected platforms. One source of truth.</h2>
         <p>Each app works on its own and gets smarter together — sharing your standards, documents and data across the entire compliance lifecycle.</p>
       </div>
 
-      <div class="apps">
-        <!-- Design360 (LIVE) -->
-        <a class="app-card c-teal rv" href="/design360.html">
-          <div class="app-ico">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-12"/><path d="M5 8h4"/><path d="M15 16h4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
-          </div>
-          <h3>ISOXPERT <small>Design360</small></h3>
-          <div class="role">Design Studio</div>
-          <p>Turn your manufacturing website into an interactive Design Studio. Customers configure, visualize and specify custom products online — before they request a quotation.</p>
-          <div class="app-foot">
-            <span class="link">Open app →</span>
-            <span class="tag-live">● Live</span>
-          </div>
-          <div class="app-foot" style="margin-top:6px"><span class="domain">isoxpert.com/design360.html</span></div>
-        </a>
-
+      <div class="eco-grid">
         <!-- Compliance (LIVE) -->
-        <a class="app-card c-blue rv rv-d1" href="https://compliance360.isoxpert.com" target="_blank" rel="noopener noreferrer">
-          <div class="app-ico">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h3>ISOXPERT <small>Compliance360</small></h3>
-          <div class="role">GRC Platform</div>
-          <p>AI-powered governance, risk &amp; compliance. Generate clause-mapped documentation, manage the full governance lifecycle and stay audit-ready.</p>
-          <div class="app-foot">
-            <span class="link">Open app →</span>
-            <span class="tag-live">● Live</span>
-          </div>
-          <div class="app-foot" style="margin-top:6px"><span class="domain">compliance360.isoxpert.com</span></div>
+        <a class="eco c-blue rv" href="https://compliance360.isoxpert.com" target="_blank" rel="noopener noreferrer">
+          <svg class="eco-ico" aria-hidden="true"><use href="#i-compliance"/></svg>
+          <h3 class="lockup"><span class="wm">ISO<b>XPERT</b></span> <span class="pn">Compliance360</span></h3>
+          <span class="eco-rule" aria-hidden="true"></span>
+          <p class="eco-role">Governance, Risk &amp; Compliance Management Platform</p>
+          <p class="eco-desc">AI-powered governance, risk &amp; compliance. Generate clause-mapped documentation, manage the full governance lifecycle and stay audit-ready.</p>
+          <span class="eco-pill">compliance360.isoxpert.com →</span>
+          <span class="eco-status">Live</span>
         </a>
 
         <!-- Inspection (LIVE) -->
-        <a class="app-card c-green rv rv-d2" href="https://inspect360suite.com" target="_blank" rel="noopener noreferrer">
-          <div class="app-ico">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          </div>
-          <h3>ISOXPERT <small>Inspection360</small></h3>
-          <div class="role">Inspection Mgmt</div>
-          <p>Smart inspection management. Plan, conduct and report inspections on any device with digital checklists, evidence capture and instant insights.</p>
-          <div class="app-foot">
-            <span class="link">Open app →</span>
-            <span class="tag-live">● Live</span>
-          </div>
-          <div class="app-foot" style="margin-top:6px"><span class="domain">inspect360suite.com</span></div>
+        <a class="eco c-green rv rv-d1" href="https://inspect360suite.com" target="_blank" rel="noopener noreferrer">
+          <svg class="eco-ico" aria-hidden="true"><use href="#i-inspection"/></svg>
+          <h3 class="lockup"><span class="wm">ISO<b>XPERT</b></span> <span class="pn">Inspection360</span></h3>
+          <span class="eco-rule" aria-hidden="true"></span>
+          <p class="eco-role">Smart Inspection Management Platform</p>
+          <p class="eco-desc">Smart inspection management. Plan, conduct and report inspections on any device with digital checklists, evidence capture and instant insights.</p>
+          <span class="eco-pill">inspect360suite.com →</span>
+          <span class="eco-status">Live</span>
         </a>
 
-        <!-- QC (COMING SOON) -->
-        <div class="app-card c-orange wide rv">
-          <div class="app-ico">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-9 5-9-5V8l9-5 9 5z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-          </div>
-          <h3>ISOXPERT <small>QC360</small></h3>
-          <div class="role">Quality Control</div>
-          <p>Quality control &amp; product conformance. Track defects, sampling plans and acceptance criteria to ensure every product meets specification.</p>
-          <div class="app-foot">
-            <span class="tag-soon">● Coming Soon</span>
-          </div>
-        </div>
+        <!-- QC (LIVE) -->
+        <a class="eco c-orange rv rv-d2" href="https://qc360.isoxpert.com" target="_blank" rel="noopener noreferrer">
+          <svg class="eco-ico" aria-hidden="true"><use href="#i-qc"/></svg>
+          <h3 class="lockup"><span class="wm">ISO<b>XPERT</b></span> <span class="pn">QC360</span></h3>
+          <span class="eco-rule" aria-hidden="true"></span>
+          <p class="eco-role">Quality Control &amp; Product Conformance Platform</p>
+          <p class="eco-desc">Quality control &amp; product conformance. Track defects, sampling plans and acceptance criteria to ensure every product meets specification.</p>
+          <span class="eco-pill">qc360.isoxpert.com →</span>
+          <span class="eco-status">Live</span>
+        </a>
 
         <!-- Audit (LIVE) -->
-        <a class="app-card c-purple wide rv rv-d1" href="https://audit360.isoxpert.com" target="_blank" rel="noopener noreferrer">
-          <div class="app-ico">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
-          </div>
-          <h3>ISOXPERT <small>Audit360</small></h3>
-          <div class="role">Certification Audit</div>
-          <p>Certification audit management. Plan audit programmes, schedule auditors, log findings and drive corrective actions to closure.</p>
-          <div class="app-foot">
-            <span class="link">Open app →</span>
-            <span class="tag-live">● Live</span>
-          </div>
-          <div class="app-foot" style="margin-top:6px"><span class="domain">audit360.isoxpert.com</span></div>
+        <a class="eco c-purple rv rv-d3" href="https://audit360.isoxpert.com" target="_blank" rel="noopener noreferrer">
+          <svg class="eco-ico" aria-hidden="true"><use href="#i-audit"/></svg>
+          <h3 class="lockup"><span class="wm">ISO<b>XPERT</b></span> <span class="pn">Audit360</span></h3>
+          <span class="eco-rule" aria-hidden="true"></span>
+          <p class="eco-role">Certification Audit Management Platform</p>
+          <p class="eco-desc">Certification audit management. Plan audit programmes, schedule auditors, log findings and drive corrective actions to closure.</p>
+          <span class="eco-pill">audit360.isoxpert.com →</span>
+          <span class="eco-status">Live</span>
         </a>
       </div>
+
+      <!-- Design360 (LIVE) -->
+      <a class="d360 c-teal rv" href="/design360.html">
+        <div class="d360-ico"><svg width="36" height="36" aria-hidden="true"><use href="#i-design"/></svg></div>
+        <div>
+          <h3 class="lockup"><span class="wm">ISO<b>XPERT</b></span> <span class="pn">Design360</span></h3>
+          <div class="role">Design Studio</div>
+          <p>Turn your manufacturing website into an interactive Design Studio. Customers configure, visualize and specify custom products online — before they request a quotation.</p>
+        </div>
+        <div class="d360-cta">
+          <span class="eco-pill">isoxpert.com/design360.html →</span>
+          <span class="eco-status">Live</span>
+        </div>
+      </a>
     </div>
   </section>
 
   <!-- ===== Features ===== -->
-  <section class="sec features-sec" id="features">
+  <section class="sec soft" id="features">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="kicker">Why ISOXPERT</div>
+        <div class="flank">Why ISOXPERT</div>
         <h2>Smarter, faster, audit-ready by design.</h2>
         <p>Replace scattered spreadsheets and manual paperwork with one intelligent platform built for modern compliance teams.</p>
       </div>
-      <div class="features">
-        <div class="feature rv">
-          <span class="fnum">01</span>
-          <div class="fi">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+
+      <div class="pillars rv">
+        <div class="pillar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div>
+            <h4>Integrated Solutions</h4>
+            <p>Unified platforms for end-to-end management — every module shares your standards, documents and data.</p>
           </div>
-          <h4>AI-Powered</h4>
-          <p>AI understands your standards and context to generate accurate, clause-mapped content in seconds.</p>
         </div>
-        <div class="feature rv rv-d1">
-          <span class="fnum">02</span>
-          <div class="fi">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/></svg>
+        <div class="pillar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <div>
+            <h4>Smart Automation</h4>
+            <p>Streamline processes and reduce manual effort with connected, automated workflows end-to-end.</p>
           </div>
-          <h4>Integrated &amp; Automated</h4>
-          <p>All modules connected with smart automation — streamline workflows and cut manual effort end-to-end.</p>
         </div>
-        <div class="feature rv rv-d2">
-          <span class="fnum">03</span>
-          <div class="fi">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>
+        <div class="pillar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>
+          <div>
+            <h4>Data-Driven Insights</h4>
+            <p>Make better decisions with real-time analytics and complete traceability from clause to record.</p>
           </div>
-          <h4>Data-Driven Insights</h4>
-          <p>Make better decisions with real-time analytics and complete traceability from clause to record.</p>
         </div>
-        <div class="feature rv rv-d3">
-          <span class="fnum">04</span>
-          <div class="fi">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div class="pillar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M12 15v3"/></svg>
+          <div>
+            <h4>Secure &amp; Reliable</h4>
+            <p>Enterprise-grade security and version control. Cloud-based, scalable and built for growth.</p>
           </div>
-          <h4>Secure &amp; Reliable</h4>
-          <p>Enterprise-grade security and version control. Cloud-based, scalable and built for growth.</p>
         </div>
       </div>
-      <div class="feature-banner rv">
-        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GdSRDJAZtHHIPui1cF4jrrv45o/hf_20260825_122805_b3da1caf-3769-4a10-a19c-3ebfa4c6cdd8_min.webp" alt="Quality inspector completing a digital inspection checklist on a tablet on a modern factory floor" width="2560" height="1664" loading="lazy" />
-        <div class="fb-cap"><b>From the factory floor to the boardroom.</b><span>One record of truth for inspections, quality and compliance — on any device, anywhere.</span></div>
+
+      <div class="ai-split">
+        <div class="ai-card rv">
+          <span class="label">AI-Powered</span>
+          <h3>AI that understands your standards.</h3>
+          <p>AI understands your standards and context to generate accurate, clause-mapped content in seconds.</p>
+          <a href="#contact" class="btn btn-white">Book a demo →</a>
+        </div>
+        <div class="feature-banner rv rv-d1">
+          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GdSRDJAZtHHIPui1cF4jrrv45o/hf_20260825_122805_b3da1caf-3769-4a10-a19c-3ebfa4c6cdd8_min.webp" alt="Quality inspector completing a digital inspection checklist on a tablet on a modern factory floor" width="2560" height="1664" loading="lazy" />
+          <div class="fb-cap"><b>From the factory floor to the boardroom.</b><span>One record of truth for inspections, quality and compliance — on any device, anywhere.</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -658,7 +787,7 @@
     <div class="wrap">
       <div class="about-grid">
         <div class="rv">
-          <div class="a-kicker">About Us</div>
+          <div class="label">About Us</div>
           <h2>Compliance expertise since 1997 — now AI-powered.</h2>
           <p>ISOXPERT grew out of a <b>multi-disciplinary management &amp; IT consultancy founded in 1997 in Karachi, Pakistan</b>. For more than two decades we've guided manufacturers, exporters and service organisations through certification and compliance — work that demanded precision, deep standards knowledge and a genuine partnership with every client.</p>
           <p>That hands-on heritage spans <b>ISO 9001, 14001, 27001 and 22000</b>, social-accountability standards like <b>SA 8000, WRAP and BSCI</b>, supply-chain security frameworks such as <b>C-TPAT and BRC</b>, product certification including <b>CE marking</b>, and systems digitisation with <b>QuickBooks and Sage ACT!</b>.</p>
@@ -668,10 +797,10 @@
         <div class="rv rv-d1">
           <img class="about-photo" src="https://d8j0ntlcm91z4.cloudfront.net/user_3GdSRDJAZtHHIPui1cF4jrrv45o/hf_20260825_122805_b37dae07-158c-4901-b6d0-7f89b7060c48_min.webp" alt="Compliance team reviewing ISO documentation together in a Karachi office" width="1216" height="896" loading="lazy" />
           <div class="heritage">
-          <div class="h-card"><b>Est. 1997</b><span>25+ years of compliance consulting</span></div>
-          <div class="h-card"><b>Karachi, PK</b><span>Serving industry locally &amp; globally</span></div>
-          <div class="h-card"><b>Multi-discipline</b><span>ISO, social, supply-chain &amp; product certification</span></div>
-          <div class="h-card"><b>Systems &amp; IT</b><span>QuickBooks &amp; Sage implementation heritage</span></div>
+            <div class="h-card"><b>Est. 1997</b><span>25+ years of compliance consulting</span></div>
+            <div class="h-card"><b>Karachi, PK</b><span>Serving industry locally &amp; globally</span></div>
+            <div class="h-card"><b>Multi-discipline</b><span>ISO, social, supply-chain &amp; product certification</span></div>
+            <div class="h-card"><b>Systems &amp; IT</b><span>QuickBooks &amp; Sage implementation heritage</span></div>
           </div>
         </div>
       </div>
@@ -679,11 +808,11 @@
   </section>
 
   <!-- ===== Sustainability / Nature ===== -->
-  <section class="sec" id="sustainability" style="padding-top:0">
+  <section class="sec sus" id="sustainability" style="padding-top:0">
     <div class="wrap">
       <div class="about-grid">
         <div class="rv">
-          <div class="a-kicker">Environment &amp; Sustainability</div>
+          <div class="label">Environment &amp; Sustainability</div>
           <h2>Compliance that protects more than your business.</h2>
           <p>Every ISO 14001 environmental management system we help implement and every EMS document Compliance360 generates has the same end goal — <b>cleaner operations, lower waste and a lighter footprint on the natural world</b>.</p>
           <p>From energy and water use to emissions and recycling, ISOXPERT helps you turn environmental commitments into measurable, audit-ready action that buyers with ESG requirements can trust.</p>
@@ -702,10 +831,10 @@
   </section>
 
   <!-- ===== Standards ===== -->
-  <section class="sec features-sec" id="standards">
+  <section class="sec soft" id="standards">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="kicker">Multi-Standard. One Platform.</div>
+        <div class="flank">Multi-Standard. One Platform.</div>
         <h2>Built around the standards you certify to.</h2>
         <p>Support for the world's leading ISO management system standards — and more.</p>
       </div>
@@ -727,16 +856,18 @@
   <!-- ===== FAQ ===== -->
   <section class="sec" id="faq">
     <div class="wrap">
-      <div class="sec-head rv">
-        <div class="kicker">FAQ</div>
-        <h2>Common questions</h2>
-        <p>What ISOXPERT is, the standards we cover, and how certification works.</p>
-      </div>
-      <div class="faq-home rv">
+      <div class="faq-grid">
+        <div class="rv">
+          <div class="label">FAQ</div>
+          <h2>Common questions</h2>
+          <p class="intro">What ISOXPERT is, the standards we cover, and how certification works.</p>
+        </div>
+        <div class="faq-home rv rv-d1">
         <details open><summary>What is ISOXPERT?</summary><p>ISOXPERT is an AI-powered ecosystem of four connected apps — Compliance360, Inspection360, QC360 and Audit360 — for governance, risk, compliance, inspection, quality control and certification audits. It is built by an independent Pakistani team with management-systems consulting and audit experience since 1997.</p></details>
         <details><summary>Which ISO standards does ISOXPERT support?</summary><p>ISOXPERT supports the leading ISO management system standards including ISO 9001 (quality), ISO 14001 (environment), ISO 45001 (health &amp; safety), ISO 27001 (information security), ISO 22000 (food safety) and ISO 22301 (business continuity), plus social-accountability, supply-chain and product certification schemes.</p></details>
         <details><summary>Who issues the ISO certificate?</summary><p>Certification audits and certification decisions are always carried out by independent accredited certification bodies. ISOXPERT is not a certification body and does not issue certificates — we prepare your organisation, digitise your management system and coordinate the audit process so certification runs smoothly. ISOXPERT is under common ownership with Company Certification International (CCI), a certification body accredited by IAR (IAR-112), USA; the relationship is disclosed in our <a href="/governance.html">governance statement</a>, you are free to certify with any body you choose, and engaging ISOXPERT confers no advantage in any certification decision.</p></details>
         <details><summary>Can ISOXPERT help us get ISO certified?</summary><p>Yes. The ISOXPERT platform prepares you end-to-end — generating clause-mapped documentation, running gap analysis, managing audit evidence and keeping you audit-ready between surveillance visits — while your certification audit and decision are carried out by an independent accredited certification body. Book a demo to see it in action.</p></details>
+        </div>
       </div>
     </div>
   </section>
@@ -744,7 +875,7 @@
   <!-- ===== CTA ===== -->
   <section class="sec" style="padding-top:0">
     <div class="wrap">
-      <div class="cta-band cta-viz rv">
+      <div class="cta-band rv">
         <h2>Ready to revolutionise your compliance?</h2>
         <p>One platform. Unlimited possibilities. Total compliance. Start with the apps that are live today.</p>
         <div class="hero-cta">
@@ -786,11 +917,17 @@
     <div class="wrap">
       <div class="contact-band">
         <div class="rv">
-          <div class="kicker">Book a demo</div>
+          <div class="label">Book a demo</div>
           <h2>See ISOXPERT in action.</h2>
           <p>Pick a preferred date and time slot and tell us about your needs — our team will confirm your demo by email.</p>
           <p style="margin-bottom:6px;font-size:14px">Prefer email? Reach us directly:</p>
           <a href="mailto:info@isoxpert.com" target="_blank" rel="noopener noreferrer" class="contact-email">info@isoxpert.com</a>
+          <div class="contact-apps" aria-hidden="true">
+            <span class="c-blue"><svg><use href="#i-compliance"/></svg></span>
+            <span class="c-green"><svg><use href="#i-inspection"/></svg></span>
+            <span class="c-orange"><svg><use href="#i-qc"/></svg></span>
+            <span class="c-purple"><svg><use href="#i-audit"/></svg></span>
+          </div>
         </div>
 
         <form class="demo-form" id="demoForm" novalidate>
@@ -935,7 +1072,7 @@
   <!-- ===== Partner Program teaser ===== -->
   <section class="sec" id="partners" style="padding-top:0">
     <div class="wrap">
-      <div class="cta-band rv">
+      <div class="cta-band brand rv">
         <h2>Become an ISOXPERT Partner</h2>
         <p>Build an AI-powered consulting business on our ecosystem — Compliance360, Inspection360, QC360 and Audit360 — and earn recurring revenue helping companies get and stay certified.</p>
         <div class="cta-actions">
@@ -948,10 +1085,11 @@
   <!-- ===== Footer ===== -->
   <footer>
     <div class="wrap">
+      <div class="closing"><div class="flank">Empowering organizations to achieve excellence</div></div>
       <div class="foot-grid">
         <div>
           <a href="#top" class="logo light" aria-label="ISOXPERT home">
-            <img src="/isoxpert-logo.png" alt="ISOXPERT" width="150" height="40" class="logo-white" />
+            <img src="/isoxpert-logo-light.webp" alt="ISOXPERT" width="134" height="38" loading="lazy" />
           </a>
           <p class="about">Digital excellence for compliance, quality &amp; certification. Built on a management &amp; IT consultancy heritage since 1997 — now an AI-powered ecosystem empowering organisations to achieve excellence.</p>
           <p class="about" style="margin-top:12px">ISOXPERT is not a certification body — certification audits and decisions rest with independent accredited certification bodies. We are under common ownership with Company Certification International (CCI), a certification body — disclosed in <a href="/governance.html" style="color:#7eb0ff;font-weight:600">our governance</a>.</p>
@@ -962,8 +1100,9 @@
           <ul>
             <li><a href="https://compliance360.isoxpert.com" target="_blank" rel="noopener noreferrer">Compliance360</a></li>
             <li><a href="https://inspect360suite.com" target="_blank" rel="noopener noreferrer">Inspection360</a></li>
-            <li><span style="opacity:.55">QC360 · soon</span></li>
+            <li><a href="https://qc360.isoxpert.com" target="_blank" rel="noopener noreferrer">QC360</a></li>
             <li><a href="https://audit360.isoxpert.com" target="_blank" rel="noopener noreferrer">Audit360</a></li>
+            <li><a href="/design360.html">Design360</a></li>
             <li><a href="/quickbooks-iif-converter.html">QuickBooks Converter</a></li>
           </ul>
         </div>
@@ -980,12 +1119,12 @@
         </div>
         <div>
           <h5>Domains</h5>
-          <ul>
-            <li><a href="https://isoxpert.com" target="_blank" rel="noopener noreferrer">isoxpert.com</a></li>
-            <li><a href="https://compliance360.isoxpert.com" target="_blank" rel="noopener noreferrer">compliance360.isoxpert.com</a></li>
-            <li><a href="https://inspect360suite.com" target="_blank" rel="noopener noreferrer">inspect360suite.com</a></li>
-            <li><span style="opacity:.55">qc360.isoxpert.com · soon</span></li>
-            <li><a href="https://audit360.isoxpert.com" target="_blank" rel="noopener noreferrer">audit360.isoxpert.com</a></li>
+          <ul class="domains">
+            <li><svg aria-hidden="true"><use href="#i-globe"/></svg><a href="https://isoxpert.com" target="_blank" rel="noopener noreferrer">isoxpert.com</a></li>
+            <li><svg aria-hidden="true"><use href="#i-globe"/></svg><a href="https://compliance360.isoxpert.com" target="_blank" rel="noopener noreferrer">compliance360.isoxpert.com</a></li>
+            <li><svg aria-hidden="true"><use href="#i-globe"/></svg><a href="https://inspect360suite.com" target="_blank" rel="noopener noreferrer">inspect360suite.com</a></li>
+            <li><svg aria-hidden="true"><use href="#i-globe"/></svg><a href="https://qc360.isoxpert.com" target="_blank" rel="noopener noreferrer">qc360.isoxpert.com</a></li>
+            <li><svg aria-hidden="true"><use href="#i-globe"/></svg><a href="https://audit360.isoxpert.com" target="_blank" rel="noopener noreferrer">audit360.isoxpert.com</a></li>
           </ul>
         </div>
       </div>
