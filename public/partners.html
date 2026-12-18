@@ -408,6 +408,7 @@
             <input type="text" name="company" placeholder="Company / consultancy name" aria-label="Company name" />
             <input type="text" name="country" placeholder="Country / region" aria-label="Country or region" />
           </div>
+          <input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="WhatsApp number, e.g. +1 512 555 0123 (optional)" aria-label="WhatsApp number (optional)" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius: 14px;font:inherit;font-size:14px;margin-top:10px" />
           <select name="partner_type" aria-label="Partner type interest" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius: 14px;font:inherit;font-size:14px;margin-top:10px">
             <option value="">Which partner tier interests you? (optional)</option>
             <option>Affiliate Partner</option>
@@ -417,7 +418,7 @@
           </select>
           <textarea name="message" rows="3" placeholder="Tell us about your background and market (optional)" aria-label="Message" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius: 14px;font:inherit;font-size:14px;margin-top:10px;resize:vertical"></textarea>
           <button type="submit" class="btn btn-primary" id="partnerBtn" style="justify-content:center;margin-top:10px">Submit application</button>
-          <p class="note">We'll follow up by email to schedule a discovery call.</p>
+          <p class="note">We'll follow up on WhatsApp or by email to book a short Google Meet discovery call.</p>
           <p class="status" id="partnerStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -505,6 +506,7 @@
           email: val('email'),
           company: val('company'),
           country: val('country'),
+          phone: val('phone'),
           message: val('message'),
           source: 'isoxpert.com'
         };
