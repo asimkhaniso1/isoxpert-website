@@ -409,6 +409,13 @@
             <input type="text" name="country" placeholder="Country / region" aria-label="Country or region" />
           </div>
           <input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="WhatsApp number, e.g. +1 512 555 0123 (optional)" aria-label="WhatsApp number (optional)" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius: 14px;font:inherit;font-size:14px;margin-top:10px" />
+          <select name="interest" required aria-label="I'm interested in" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius: 14px;font:inherit;font-size:14px;margin-top:10px">
+            <option value="">I'm interested in…</option>
+            <option value="apps">Selling or referring the ISOXPERT apps</option>
+            <option value="certification">Associate auditor or certification work</option>
+            <option value="both">Both</option>
+            <option value="other">Something else</option>
+          </select>
           <select name="partner_type" aria-label="Partner type interest" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius: 14px;font:inherit;font-size:14px;margin-top:10px">
             <option value="">Which partner tier interests you? (optional)</option>
             <option>Affiliate Partner</option>
@@ -507,6 +514,7 @@
           company: val('company'),
           country: val('country'),
           phone: val('phone'),
+          interest: val('interest'),
           message: val('message'),
           source: 'isoxpert.com'
         };
